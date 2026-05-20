@@ -100,12 +100,12 @@ results$f1_valid <- as.numeric(results$f1_valid)
 # ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_CHANNELS_col_STATE.png")
 
 # Plot 2: f1_valid vs channels (colored by latent_dims)
-ggplot(results, aes(x=as.factor(channels), y=f1_valid, color=latent_dims)) +
+p <- ggplot(results, aes(x=as.factor(channels), y=f1_valid, color=latent_dims)) +
   geom_boxplot(alpha=0) +
   geom_jitter(width=0.2, alpha=0.5) +
   labs(title="Validation F1 vs Channels", x="Channels", y="Validation F1", color="Latent Dims") +
   theme_bw()
-ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_CHANNELS_col_LAT-DIMS.png")
+ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_CHANNELS_col_LAT-DIMS.png", plot = p)
 
 # # Plot 3: f1_valid vs latent_dims
 # ggplot(results_NN, aes(x=as.factor(latent_dims), y=f1_valid, color=as.factor(state))) +
@@ -116,20 +116,20 @@ ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_
 # ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_LAT-DIMS_col_STATE.png")
 
 # Plot 4: f1_valid vs latent_dims (colored by channels)
-ggplot(results, aes(x=as.factor(latent_dims), y=f1_valid, color=channels)) +
+p <- ggplot(results, aes(x=as.factor(latent_dims), y=f1_valid, color=channels)) +
   geom_boxplot(alpha=0) +
   geom_jitter(width=0.2, alpha=0.5) +
   labs(title="Validation F1 vs Latent Dims", x="Latent Dims", y="Validation F1", color="Channels") +
   theme_bw()
-ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_LAT-DIMS_col_CHANNELS.png")
+ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_LAT-DIMS_col_CHANNELS.png", plot = p)
 
 # Plot 5: f1_valid vs depth
-ggplot(results, aes(x=as.factor(depth), y=f1_valid, color=as.factor(state))) +
+p <- ggplot(results, aes(x=as.factor(depth), y=f1_valid, color=as.factor(state))) +
   geom_boxplot(alpha=0) +
   geom_jitter(width=0.2, alpha=0.5) +
   labs(title="Validation F1 vs Depth", x="Depth", y="Validation F1", color="State") +
   theme_bw()
-ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_DEPTH_col_STATE.png")
+ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_DEPTH_col_STATE.png", plot = p)
 
 
 
