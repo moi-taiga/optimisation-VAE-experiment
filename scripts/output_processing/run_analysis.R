@@ -79,6 +79,7 @@ results$elapsed_seconds <- sapply(results$elapsed_time, parse_elapsed)
 results$channels <- as.numeric(results$channels)
 results$depth <- as.numeric(results$depth)
 results$latent_dims <- as.numeric(results$latent_dims)
+results$beta <- as.numeric(results$beta)
 results$pose_dims <- as.numeric(results$pose_dims)
 results$f1_valid <- as.numeric(results$f1_valid)
 
@@ -89,6 +90,14 @@ results$f1_valid <- as.numeric(results$f1_valid)
 #   labs(title="Validation F1 vs Learning Rate", x="Learning Rate", y="Validation F1", color="State") +
 #   theme_bw()
 # ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_LEARNING.png")
+
+# Plot 0b: f1_valid vs beta (effect of varying beta)
+p <- ggplot(results, aes(x=as.factor(beta), y=f1_valid, color=as.factor(state))) +
+  geom_boxplot(alpha=0) +
+  geom_jitter(width=0.2, alpha=0.5) +
+  labs(title="Validation F1 vs Beta", x="Beta", y="Validation F1", color="State") +
+  theme_bw()
+ggsave("/home/mtn1n22/affinity/experiments/optimisation-VAE-experiment/plots/F1_vs_BETA_col_STATE.png", plot = p)
 
 
 # Plot 1: f1_valid vs channels
